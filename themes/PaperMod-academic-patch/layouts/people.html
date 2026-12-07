@@ -1,0 +1,77 @@
+{{- define "main" -}}
+
+<div class="people-page">
+  <header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+      {{ .Description | markdownify }}
+    </div>
+    {{- end }}
+  </header>
+
+  {{- range .Params.groups }}
+  {{- $group := . }}
+  <section class="people-group">
+    <h2 class="people-group-title">{{ $group.title }}</h2>
+
+    {{- if $group.show_photo }}
+    <div class="people-grid">
+      {{- range $group.members }}
+      <article class="person-card">
+        <div class="person-avatar">
+          {{- if .photo }}
+          <img src="{{ .photo | relURL }}" alt="{{ .name }}" loading="lazy" width="132" height="132">
+          {{- else }}
+          <span class="person-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>
+          {{- end }}
+        </div>
+        <h3 class="person-name">
+          {{- if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .name }}</a>{{- else }}{{ .name }}{{- end }}
+        </h3>
+        {{- with .role }}<p class="person-role">{{ . }}</p>{{ end }}
+        {{- with .research }}<p class="person-research">{{ . }}</p>{{ end }}
+        {{- if or .email .link }}
+        <p class="person-links">
+          {{- with .email }}
+          <a href="mailto:{{ . }}" title="Email" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-10 6L2 7"></path>
+            </svg>
+          </a>
+          {{- end }}
+          {{- with .link }}
+          <a href="{{ . }}" target="_blank" rel="noopener" title="Personal page" aria-label="Personal page">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <path d="M15 3h6v6"></path>
+              <path d="M10 14 21 3"></path>
+            </svg>
+          </a>
+          {{- end }}
+        </p>
+        {{- end }}
+      </article>
+      {{- end }}
+    </div>
+
+    {{- else }}
+    <ul class="alumni-list">
+      {{- range $group.members }}
+      <li class="alumni-item">
+        <span class="alumni-name">{{ .name }}</span>
+        {{- with .role }}<span class="alumni-role">{{ . }}</span>{{ end }}
+        {{- with .now }}<span class="alumni-now">{{ . }}</span>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </section>
+  {{- end }}
+</div> {{/* end of people-page */}}
+
+{{- end -}}

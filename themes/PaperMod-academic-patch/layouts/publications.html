@@ -1,0 +1,68 @@
+{{- define "main" -}}
+
+<div class="publications-page">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+      {{ .Description | markdownify }}
+    </div>
+    {{- end }}
+  </header> {{/* end of page-header */}}
+
+  {{- $pages := .Pages.ByDate.Reverse -}}
+  {{- /* anything not explicitly marked as a conference paper is treated as a journal paper */ -}}
+  {{- $journal := where $pages "Params.pub_type" "!=" "conference" -}}
+  {{- $conference := where $pages "Params.pub_type" "conference" -}}
+
+  <div class="publication-toggle" role="tablist">
+    <button id="toggle-journal" class="active" role="tab" aria-selected="true" aria-controls="list-journal"
+      onclick="showJournal()">Journal Papers</button>
+    <button id="toggle-conference" role="tab" aria-selected="false" aria-controls="list-conference"
+      onclick="showConference()">Conference Papers</button>
+  </div> {{/* end of publication-toggle */}}
+
+  <div id="list-journal" class="publication-list-section" role="tabpanel">
+    <div class="publication-list">
+      {{- range $journal }}
+      {{- partial "publication_item.html" (dict "page" . "show_preview" false "show_description" false "show_links" false) -}}
+      {{- end }}
+    </div>
+    {{- if not $journal }}
+    <p class="publication-empty">No journal papers listed yet.</p>
+    {{- end }}
+  </div>{{/* end of list-journal */}}
+
+  <div id="list-conference" class="publication-list-section" style="display: none;" role="tabpanel">
+    <div class="publication-list">
+      {{- range $conference }}
+      {{- partial "publication_item.html" (dict "page" . "show_preview" false "show_description" false "show_links" false) -}}
+      {{- end }}
+    </div>
+    {{- if not $conference }}
+    <p class="publication-empty">No conference papers listed yet.</p>
+    {{- end }}
+  </div> {{/* end of list-conference */}}
+</div> {{/* publications-page */}}
+
+<script>
+  function showJournal() {
+    document.getElementById('list-journal').style.display = 'block';
+    document.getElementById('list-conference').style.display = 'none';
+    document.getElementById('toggle-journal').classList.add('active');
+    document.getElementById('toggle-conference').classList.remove('active');
+    document.getElementById('toggle-journal').setAttribute('aria-selected', 'true');
+    document.getElementById('toggle-conference').setAttribute('aria-selected', 'false');
+  }
+
+  function showConference() {
+    document.getElementById('list-journal').style.display = 'none';
+    document.getElementById('list-conference').style.display = 'block';
+    document.getElementById('toggle-journal').classList.remove('active');
+    document.getElementById('toggle-conference').classList.add('active');
+    document.getElementById('toggle-journal').setAttribute('aria-selected', 'false');
+    document.getElementById('toggle-conference').setAttribute('aria-selected', 'true');
+  }
+</script>
+
+{{- end -}}

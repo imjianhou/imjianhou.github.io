@@ -1,0 +1,24 @@
+{{- define "main" -}}
+
+<div class="events-page">
+  <header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+      {{ .Description | markdownify }}
+    </div>
+    {{- end }}
+  </header>
+
+  {{- /* Newest first, no pagination: the whole feed is one scrollable column. */ -}}
+  {{- $pages := .Pages.ByDate.Reverse -}}
+
+  <div class="events-feed">
+    {{- range $pages }}
+    {{- partial "event_card.html" (dict "page" .) -}}
+    {{- end }}
+  </div>
+</div> {{/* end of events-page */}}
+
+{{- end -}}

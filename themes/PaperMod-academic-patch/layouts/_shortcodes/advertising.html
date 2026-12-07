@@ -1,0 +1,15 @@
+{{- /* Highlighted notice box. The icon is inline SVG (not an emoji) and the text
+       colour is set explicitly in CSS so it stays readable in every browser,
+       including Firefox with forced/limited colour palettes. */ -}}
+<div class="advertising-board">
+    <div class="advertising-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 11 18-5v12L3 14v-3z"></path>
+            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+        </svg>
+    </div>
+    <div class="advertising-content">
+        {{ .Inner }}
+    </div>
+</div>

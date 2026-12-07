@@ -1,0 +1,35 @@
+{{- define "main" -}}
+
+<div class="ack-page">
+  <header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+      {{ .Description | markdownify }}
+    </div>
+    {{- end }}
+  </header>
+
+  {{- with .Content }}
+  <div class="ack-intro">
+    {{ . }}
+  </div>
+  {{- end }}
+
+  <div class="ack-grid">
+    {{- range .Params.funders }}
+    <section class="ack-card">
+      <h2 class="ack-name">{{ .name }}</h2>
+      {{- with .subtitle }}
+      <p class="ack-subtitle">{{ . | markdownify }}</p>
+      {{- end }}
+      {{- with .items }}
+      <p class="ack-items">{{ delimit . ", " }}</p>
+      {{- end }}
+    </section>
+    {{- end }}
+  </div>
+</div> {{/* end of ack-page */}}
+
+{{- end -}}

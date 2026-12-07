@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Acknowledgements — funding-source blocks
+   Three equal cards in one row on desktop, stacked below 860px.
+   ========================================================================== */
+
+/* The site's default content column (720px) squeezes three cards down to
+   ~229px each. :has() lets this page alone use a wider column; browsers
+   without :has() simply keep the 720px layout. */
+.main:has(.ack-page) {
+    max-width: calc(980px + var(--gap) * 2);
+}
+
+.ack-page {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.ack-page .page-header {
+    margin-top: 10px;
+    margin-bottom: 14px;
+}
+
+.ack-page .page-header h1 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 2rem;
+}
+
+.ack-intro {
+    margin-bottom: 1.3rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--content);
+}
+
+.ack-intro p {
+    margin: 0 0 0.5rem 0;
+}
+
+.ack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.ack-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.15rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ack-card:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.ack-name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.ack-subtitle {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--secondary);
+}
+
+.ack-items {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--content);
+}
+
+@media (max-width: 860px) {
+    .ack-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ack-card {
+        padding: 1rem;
+    }
+}

@@ -1,0 +1,33 @@
+{{- /* One news/event card: image on the left, then tags + date, bold title, text.
+       Params: page (required), level (heading tag, default "h2"). */ -}}
+{{- $page := .page -}}
+{{- $level := .level | default "h2" -}}
+<article class="event-card{{ if not $page.Params.image }} event-card--text{{ end }}" id="{{ $page.File.ContentBaseName | urlize }}">
+  {{- with $page.Params.image }}
+  <div class="event-thumb">
+    <img src="{{ . | relURL }}" alt="" loading="lazy" width="152" height="152">
+  </div>
+  {{- end }}
+  <div class="event-body">
+    <div class="event-meta">
+      {{- with $page.Params.tags }}
+      <span class="event-tags">
+        {{- range . }}<span class="event-tag event-tag-{{ . | urlize }}">{{ . }}</span>{{ end }}
+      </span>
+      {{- end }}
+      <time class="event-date" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006-01-02" }}</time>
+    </div>
+    {{- if eq $level "h3" }}
+    <h3 class="event-title">
+      <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+    </h3>
+    {{- else }}
+    <h2 class="event-title">
+      <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+    </h2>
+    {{- end }}
+    <div class="event-text">
+      {{ $page.Content }}
+    </div>
+  </div>
+</article>

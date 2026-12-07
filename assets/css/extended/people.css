@@ -1,0 +1,189 @@
+/* ==========================================================================
+   People — grouped team directory
+   Photo groups render as a card grid with circular avatars; the photo-less
+   group (Alumni) renders as a compact list.
+   ========================================================================== */
+
+.people-page {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.people-page .page-header {
+    margin-top: 10px;
+    margin-bottom: 18px;
+}
+
+.people-page .page-header h1 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 2rem;
+}
+
+.people-group {
+    margin-bottom: 2.2rem;
+}
+
+.people-group-title {
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.4rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary);
+}
+
+.people-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 1rem;
+}
+
+.person-card {
+    flex: 0 0 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0.7rem 0.4rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.person-card:hover {
+    border-color: var(--border);
+    transform: translateY(-2px);
+}
+
+/* Circular avatar, same treatment as the homepage profile picture. */
+.person-avatar {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--border);
+    background: var(--code-bg);
+    flex-shrink: 0;
+}
+
+.person-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.person-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+.person-name {
+    margin: 0.55rem 0 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.person-name a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.person-name a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.person-role {
+    margin: 0.1rem 0 0 0;
+    font-size: 0.8rem;
+    color: var(--secondary);
+}
+
+.person-research {
+    margin: 0.15rem 0 0 0;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--secondary);
+}
+
+.person-links {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.4rem 0 0 0;
+}
+
+.person-links a {
+    display: inline-flex;
+    padding: 2px;
+    color: var(--secondary);
+}
+
+.person-links a:hover {
+    color: var(--primary);
+}
+
+/* Alumni: no photos, one compact row per person. */
+.alumni-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.alumni-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.alumni-item:last-child {
+    border-bottom: none;
+}
+
+.alumni-name {
+    font-weight: 600;
+}
+
+.alumni-role {
+    font-size: 0.82rem;
+    color: var(--secondary);
+}
+
+.alumni-now {
+    margin-left: auto;
+    font-size: 0.82rem;
+    color: var(--secondary);
+}
+
+@media (max-width: 640px) {
+    .people-grid {
+        gap: 1.2rem 0.6rem;
+    }
+
+    .person-card {
+        flex: 0 0 calc(50% - 0.3rem);
+    }
+
+    .person-avatar {
+        width: 104px;
+        height: 104px;
+    }
+
+    .alumni-now {
+        margin-left: 0;
+        width: 100%;
+    }
+}

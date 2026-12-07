@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Events — Twitter-like short-post feed
+   Image on the left, then tag(s) + date, a bold title and the post text.
+   ========================================================================== */
+
+.events-page {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.events-page .page-header {
+    margin-top: 10px;
+    margin-bottom: 18px;
+}
+
+.events-page .page-header h1 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 2rem;
+}
+
+.events-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.event-card {
+    display: flex;
+    gap: 1rem;
+    padding: 0.9rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.event-card:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.event-thumb {
+    flex: 0 0 152px;
+    width: 152px;
+    height: 152px;
+    overflow: hidden;
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--code-bg);
+}
+
+.event-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.event-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+}
+
+.event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.event-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.event-tag {
+    display: inline-block;
+    padding: 0.06rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff;
+    background: var(--secondary); /* fallback for new, unstyled tags */
+    white-space: nowrap;
+}
+
+/* Default tag palette — add a new .event-tag-<slug> rule to colour a new tag. */
+.event-tag-research {
+    background: #3b82f6;
+}
+
+.event-tag-awards {
+    background: #b8860b;
+}
+
+.event-tag-activities {
+    background: #2e9e6b;
+}
+
+.event-date {
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.event-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700; /* bold headline, Twitter-style */
+    line-height: 1.35;
+}
+
+.event-title a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.event-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.event-text {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--content);
+    overflow-wrap: anywhere;
+}
+
+.event-text p {
+    margin: 0 0 0.4rem 0;
+}
+
+.event-text p:last-child {
+    margin-bottom: 0;
+}
+
+.event-text a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Small screens: stack the image above the text and let it span the card. */
+@media (max-width: 640px) {
+    .event-card {
+        flex-direction: column;
+        gap: 0.7rem;
+    }
+
+    .event-thumb {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 180px;
+    }
+}
