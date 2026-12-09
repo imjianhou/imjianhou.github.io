@@ -12,14 +12,12 @@ funders:
   - name: "Research Grants Council (RGC)"
     subtitle: "University Grants Committee of Hong Kong"
     items:
-      - "Research Impact Fund (RIF)"
-      - "Collaborative Research Fund (CRF)"
       - "General Research Fund (GRF)"
       - "Early Career Scheme (ECS)"
-  - name: "Lam Woo Foundation"
-    subtitle: "Philanthropic support for MRI research infrastructure"
-  - name: "The University of Hong Kong"
-    subtitle: "Seed Fund for Basic Research, Small Project Funding, and institutional support"
+  - name: "Hong Kong Education Bureau"
+    subtitle: "The Standing Committee on Language Education and Research (SCOLAR) "
+  - name: "The Education University of Hong Kong"
+    subtitle: "Seed Fund for Basic Research, Central Reserve Allocation Committee, and institutional support"
 ---
 
 Our research is supported by the following funding sources. We gratefully acknowledge their support.

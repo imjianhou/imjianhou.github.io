@@ -75,15 +75,24 @@
     border-radius: 50%;
 }
 
+/* Initials disc for members without a photo. The template supplies the disc
+   colour (stable hash of the name); metrics match the 400 px placeholder discs
+   this replaced: cap height ~27% of the circle, white bold glyphs, centred. */
 .person-initials {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
     height: 100%;
-    font-size: 2.4rem;
+    font-size: 3.1rem;
     font-weight: 700;
-    color: var(--secondary);
+    line-height: 1;
+    letter-spacing: 0.005em;
+    color: #fff;
+    background-color: var(--code-bg);
+    /* the line box centres on ascent+descent, which sits the caps ~2.5 px low
+       at 132 px; lift them so the optical centre matches the old PNG discs */
+    padding-bottom: 0.11em;
 }
 
 .person-name {
@@ -180,6 +189,11 @@
     .person-avatar {
         width: 104px;
         height: 104px;
+    }
+
+    /* keep the same cap-height-to-circle ratio on the smaller avatar */
+    .person-initials {
+        font-size: 2.45rem;
     }
 
     .alumni-now {

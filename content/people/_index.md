@@ -26,21 +26,20 @@ groups:
         role: "PhD Candidate"
         research: "Language assessment and feedback literacy"
         email: "pengliuqi17@gmail.com"
-        photo: "images/people/cathy-liu.png"
 
   - title: "EdD Students"
     show_photo: true
     members:
+      - name: "WU, Mengqi Nora"
+        role: "EdD Candidate"
+        research: "Generative Artificial Intelligence, Higher Education, Self-regulated Learning"
+        email: "s1158325@s.eduhk.hk"
+        photo: "images/people/2025-wu-mengqi-nora.jpg"
       - name: "VEREMYOVA, Anna"
         role: "EdD Candidate"
-        research: "School leadership and teacher professional development"
+        research: "AI for Self-Assessment"
         email: "s1166369@s.eduhk.hk"
-        photo: "images/people/daniel-lee.png"
-      - name: "WU, Mengqi"
-        role: "EdD Candidate"
-        research: "Inclusive education and curriculum design"
-        email: "s1158325@s.eduhk.hk"
-        photo: "images/people/emily-ng.png"
+        photo: "images/people/2025-anna.jpg"
 
   - title: "Research Assistants"
     show_photo: true
@@ -49,15 +48,14 @@ groups:
         role: "Research Assistant"
         research: "Data management and quantitative analysis"
         email: "wangxinyi20020311@163.com"
-        photo: "images/people/frank-ho.png"
 
   - title: "Alumni"
     show_photo: false
     members:
-      - name: "LIU, Lily"
+      - name: "LIU, Tin Lei Lily"
         role: "former Research Assistant"
         now: "Now Senior Research Assistant, EdUHK"
-      - name: "HAN, Yuxin"
+      - name: "HAN, Yuxin Terri"
         role: "former Research Assistant"
         now: "Now Teaching Assistant, EdUHK"
 

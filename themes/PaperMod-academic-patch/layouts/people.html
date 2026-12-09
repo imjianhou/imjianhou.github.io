@@ -24,7 +24,26 @@
           {{- if .photo }}
           <img src="{{ .photo | relURL }}" alt="{{ .name }}" loading="lazy" width="132" height="132">
           {{- else }}
-          <span class="person-initials" aria-hidden="true">{{ substr .name 0 1 }}</span>
+          {{- /* No photo: initials disc, surname initial + given-name initial.
+                 "PENG, Liuqi" -> PL; a comma-less name uses its last word as
+                 the surname. Colour is a stable hash of the name, so a member
+                 keeps the same disc colour across rebuilds. */ -}}
+          {{- $surname := .name -}}
+          {{- $given := .name -}}
+          {{- if strings.Contains .name "," -}}
+            {{- $parts := split .name "," -}}
+            {{- $surname = trim (index $parts 0) " " -}}
+            {{- $given = trim (index $parts 1) " " -}}
+          {{- else -}}
+            {{- $words := split .name " " -}}
+            {{- $surname = trim (index $words (sub (len $words) 1)) " " -}}
+            {{- $given = trim (index $words 0) " " -}}
+          {{- end -}}
+          {{- $initials := upper (printf "%s%s" (strings.Substr $surname 0 1) (strings.Substr $given 0 1)) -}}
+          {{- if eq $surname $given -}}{{- $initials = upper (strings.Substr $surname 0 1) -}}{{- end -}}
+          {{- $palette := slice "#3B82F6" "#8B5CF6" "#EC4899" "#0EA5E9" "#10B981" "#F59E0B" "#EF4444" -}}
+          {{- $colour := index $palette (mod (hash.FNV32a .name) (len $palette)) -}}
+          <span class="person-initials" style="background-color: {{ $colour }};" aria-hidden="true">{{ $initials }}</span>
           {{- end }}
         </div>
         <h3 class="person-name">
