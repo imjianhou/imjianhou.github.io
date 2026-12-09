@@ -1,6 +1,24 @@
-This favicon was generated using the following font:
+SQ monogram — personal mark for Shen Qiao (sqiao.fyi)
 
-- Font Title: Leckerli One
-- Font Author: undefined
-- Font Source: https://fonts.gstatic.com/s/leckerlione/v21/V8mCoQH8VCsNttEnxnGQ-1itLZxcBtItFw.ttf
-- Font License: undefined)
+Design
+  White "SQ" on black. Georgia Bold, with the S and Q brought together until
+  their outlines touch at mid-height (a "kissing" ligature). Drawn as vector
+  paths, so it scales without loss.
+
+Source of truth
+  ../brand/sq-logo.svg        master mark, 512x512 viewBox, black ground
+  ../brand/sq-logo-1024.png   1024px export for slides / profiles / CV
+
+Files here
+  favicon.ico                 16 + 32 + 48, PNG payloads (no rescaling)
+  favicon-16x16.png           simplified mark (Verdana Bold) so "SQ" survives 16px
+  favicon-32x32.png           main mark
+  apple-touch-icon.png        180x180, iOS home screen (iOS applies its own mask)
+  android-chrome-192x192.png  Android / PWA
+  android-chrome-512x512.png  Android / PWA splash
+  safari-pinned-tab.svg       monochrome mask icon (transparent ground, no rect)
+
+Regenerating
+  Edit the master SVG, then re-render each PNG at its exact pixel size with a
+  headless browser (screenshot at 1x) — do not downscale one large PNG, the
+  serif hairlines turn to mush.
