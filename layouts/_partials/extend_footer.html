@@ -1,0 +1,21 @@
+{{- /* Visit beacon — one count per browser-tab session, no cookies, honours DNT/GPC. */ -}}
+{{- with site.Params.visitsAPI -}}
+<script id="v-beacon" data-api="{{ . }}">
+(function(){
+  var el = document.getElementById('v-beacon');
+  var api = el ? el.getAttribute('data-api') : '';
+  if (!api) return;
+  try {
+    var dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+    if (dnt || sessionStorage.getItem('sqiao-v')) return;
+    sessionStorage.setItem('sqiao-v', '1');
+    var body = JSON.stringify({p: location.pathname});
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(api + '/hit', new Blob([body], {type:'text/plain;charset=UTF-8'}));
+    } else {
+      fetch(api + '/hit', {method:'POST', body: body, headers:{'content-type':'text/plain'}, keepalive:true}).catch(function(){});
+    }
+  } catch (e) {}
+})();
+</script>
+{{- end -}}
