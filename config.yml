@@ -66,10 +66,9 @@ params:
     - name: scopus
       title: Scopus
       url: "https://www.scopus.com/authid/detail.uri?authorId=57210460213"
-    # TODO: paste your Web of Science profile URL in place of "#"
     - name: webofscience
       title: Web of Science
-      url: "#"
+      url: "https://www.webofscience.com/wos/author/record/RND-8585-2026"
     - name: eduhk
       title: EdUHK
       url: "https://repository.eduhk.hk/en/persons/shen-maggie-qiao/"
