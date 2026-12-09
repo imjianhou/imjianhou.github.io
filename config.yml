@@ -73,18 +73,17 @@ params:
     - name: eduhk
       title: EdUHK
       url: "https://repository.eduhk.hk/en/persons/shen-maggie-qiao/"
-    # TODO: paste your ResearchGate profile URL in place of "#"
     - name: researchgate
       title: ResearchGate
-      url: "#"
+      url: "https://www.researchgate.net/profile/Shen-Qiao?ev=hdr_xprf"
     # TODO: paste your Facebook profile URL in place of "#"
     - name: facebook
       title: Facebook
       url: "#"
-    # TODO: paste your Rednote (Xiaohongshu) profile URL in place of "#"
-    - name: rednote
-      title: Rednote
-      url: "#"
+    # Rednote (Xiaohongshu) hidden for now — uncomment this block to bring the icon back
+    # - name: rednote
+    #   title: Rednote
+    #   url: "#"
     - name: x
       title: X
       url: "https://x.com/sqiao_edu"
