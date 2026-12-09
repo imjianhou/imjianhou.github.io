@@ -1,0 +1,9 @@
+name = "sqiao-visits"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sqiao-visits"
+database_id = "f0471b67-05a6-4735-a36a-d8f1e10bd718"
