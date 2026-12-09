@@ -1,6 +1,6 @@
 # If your site is in 'https', then make sure your base url isn't written using 'http' otherwise your sitemap would
 # contain http (as opposeed to https) URLs. This would affect Google indexing of your URLs.
-baseURL: "https://imjianhou.github.io/"
+baseURL: "https://sqiao.fyi/"
 title: "sqiao_edu"
 copyright: "© 2026 Qiao Shen"
 theme: [PaperMod-academic-patch, hugo-PaperMod]
@@ -30,7 +30,7 @@ params:
   profileMode:
     enabled: true # Disable profile mode to use academic layout
     imageUrl: "images/Picture1.jpg"  # Replace with your profile image
-    imageTitle: "Your Image Name"
+    imageTitle: "QIAO, Shen Maggie"
     imageWidth: 200
     imageHeight: 200
     #######################
@@ -97,8 +97,9 @@ params:
     favicon: "assets/favicon_ae/favicon.ico" 
     favicon16x16:  "assets/favicon_ae/favicon-16x16.png"
     favicon32x32:  "assets/favicon_ae/favicon-32x32.png"
-  #     apple_touch_icon: "<link / abs url>"
-  #     safari_pinned_tab: "<link / abs url>"
+    # iOS home-screen / bookmark icon (180x180) and macOS Safari pinned-tab mask (single-colour SVG)
+    apple_touch_icon: "assets/favicon_ae/apple-touch-icon.png"
+    safari_pinned_tab: "assets/favicon_ae/safari-pinned-tab.svg"
 
   
 
