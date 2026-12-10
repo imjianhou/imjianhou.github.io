@@ -78,10 +78,10 @@ params:
     - name: researchgate
       title: ResearchGate
       url: "https://www.researchgate.net/profile/Shen-Qiao?ev=hdr_xprf"
-    # TODO: paste your Facebook profile URL in place of "#"
-    - name: facebook
-      title: Facebook
-      url: "#"
+    # Facebook hidden for now — uncomment this block (and paste the profile URL) to bring the icon back
+    # - name: facebook
+    #   title: Facebook
+    #   url: "#"
     # Rednote (Xiaohongshu) hidden for now — uncomment this block to bring the icon back
     # - name: rednote
     #   title: Rednote
