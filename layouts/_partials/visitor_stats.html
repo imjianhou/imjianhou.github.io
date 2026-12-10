@@ -10,7 +10,7 @@
       <path class="vland" d="{{ $path }}"/>
       <g id="v-dots"></g>
     </svg>
-    <div class="vstats-note">Visitors by city · dot size = visits · updated every 5 min</div>
+    <div class="vstats-note">Visitors by city · dot size = visits · updated daily</div>
     <div class="vstats-row">
       <div class="vstat"><span>Total visits</span><b id="v-total">—</b></div>
       <div class="vstat"><span>Visits in <i id="v-year"></i></span><b id="v-year-total">—</b></div>
@@ -40,20 +40,20 @@ html[data-theme=dark] .vstats-map .vland{fill:#2c2d31;stroke:#3c3d42}
   var api = el.getAttribute('data-api');
   var ns = 'http://www.w3.org/2000/svg';
 
-  // small delay so this page's own beacon lands before we read the totals
-  setTimeout(function(){
-  fetch(api + '/stats', {mode:'cors'}).then(function(r){ return r.json(); }).then(function(d){
-    if (!d || typeof d.total !== 'number') return;
+  function render(d){
+    if (!d || typeof d.total !== 'number') return false;
     document.getElementById('v-total').textContent = d.total.toLocaleString('en-US');
     document.getElementById('v-year').textContent = d.year;
     document.getElementById('v-year-total').textContent = (d.yearTotal || 0).toLocaleString('en-US');
 
     var g = document.getElementById('v-dots');
+    while (g.firstChild) g.removeChild(g.firstChild);
+
     var max = 1;
     (d.cities || []).forEach(function(c){ if (c.count > max) max = c.count; });
 
     (d.cities || []).forEach(function(c){
-      if (c.lat === null || c.lon === null) return;
+      if (typeof c.lat !== 'number' || typeof c.lon !== 'number') return;
       var x = (c.lon + 180) / 360 * 720;
       var y = (84 - c.lat) / 144 * 288;
       if (y < 0 || y > 288) return;
@@ -77,7 +77,26 @@ html[data-theme=dark] .vstats-map .vland{fill:#2c2d31;stroke:#3c3d42}
     });
 
     el.hidden = false;
-  }).catch(function(){ /* leave hidden */ });
+    return true;
+  }
+
+  // live API — used when the daily snapshot is missing, with a hard 5s timeout
+  function live(){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 5000);
+    fetch(api + '/stats', {mode: 'cors', signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(d){ clearTimeout(timer); render(d); })
+      .catch(function(){ clearTimeout(timer); });
+  }
+
+  // 1) the snapshot is served from this site itself (survives a blocked API)
+  // 2) fall back to the live endpoint
+  setTimeout(function(){
+    fetch('/visits.json', {cache: 'no-cache'})
+      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(d){ if (!render(d)) live(); })
+      .catch(live);
   }, 800);
 })();
 </script>

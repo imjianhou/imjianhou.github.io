@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # Daily refresh of the visitor-stats snapshot (03:17 UTC = 11:17 HKT)
+  schedule:
+    - cron: "17 3 * * *"
 
 # Allow one concurrent deployment
 concurrency:
@@ -33,6 +36,19 @@ jobs:
           sudo dpkg -i ${{ runner.temp }}/hugo.deb
       - name: Checkout
         uses: actions/checkout@v4
+      # Snapshot the visitor counters into a same-origin file, so the widget works
+      # even where the Cloudflare API itself is unreachable (e.g. mainland China).
+      - name: Sync visitor stats
+        continue-on-error: true
+        run: |
+          mkdir -p static
+          url="https://sqiao-visits.sqiao.workers.dev/stats"
+          if curl -fsS --max-time 30 "$url" -o /tmp/visits.json \
+             && python3 -c "import json,sys; d=json.load(open('/tmp/visits.json')); assert isinstance(d.get('total'), int); print('stats ok:', d['total'], 'visits,', len(d.get('cities', [])), 'cities')"; then
+            cp /tmp/visits.json static/visits.json
+          else
+            echo "::warning::visitor stats fetch failed - publishing without a snapshot (the widget will fall back to the live API)"
+          fi
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
