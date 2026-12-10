@@ -3,6 +3,11 @@ main = "src/index.js"
 compatibility_date = "2026-01-01"
 workers_dev = true
 
+# Custom domain so the endpoint is not on the blocked *.workers.dev hostname.
+routes = [
+  { pattern = "stats.sqiao.fyi", custom_domain = true }
+]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "sqiao-visits"

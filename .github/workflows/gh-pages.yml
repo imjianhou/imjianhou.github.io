@@ -42,7 +42,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p static
-          url="https://sqiao-visits.sqiao.workers.dev/stats"
+          url="https://stats.sqiao.fyi/stats"
           if curl -fsS --max-time 30 "$url" -o /tmp/visits.json \
              && python3 -c "import json,sys; d=json.load(open('/tmp/visits.json')); assert isinstance(d.get('total'), int); print('stats ok:', d['total'], 'visits,', len(d.get('cities', [])), 'cities')"; then
             cp /tmp/visits.json static/visits.json

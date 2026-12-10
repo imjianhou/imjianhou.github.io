@@ -4,7 +4,7 @@ Cloudflare Worker + D1 behind the "Visitors by city" block at the bottom of the
 homepage. The site itself stays static on GitHub Pages; this Worker is the only
 piece with a backend.
 
-- Worker URL: `https://sqiao-visits.sqiao.workers.dev`
+- Worker URL: `https://stats.sqiao.fyi` (custom domain; `https://sqiao-visits.sqiao.workers.dev` still works but is DNS-blocked in mainland China)
 - D1 database: `sqiao-visits` (`f0471b67-05a6-4735-a36a-d8f1e10bd718`)
 
 ## Endpoints

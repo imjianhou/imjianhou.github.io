@@ -56,7 +56,7 @@ params:
     #######################
 
   # Visitor counter (Cloudflare Worker + D1). Remove this line to hide the widget.
-  visitsAPI: "https://sqiao-visits.sqiao.workers.dev"
+  visitsAPI: "https://stats.sqiao.fyi"
 
   socialIcons:
     # Order here is the order shown under the email on the home page.
