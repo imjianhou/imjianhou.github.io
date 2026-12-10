@@ -5,9 +5,10 @@ on:
     branches:
       - main
   workflow_dispatch:
-  # Daily refresh of the visitor-stats snapshot (03:17 UTC = 11:17 HKT)
+  # Refresh of the visitor-stats snapshot every 8 hours
+  # (00:17 / 08:17 / 16:17 UTC = 08:17 / 16:17 / 00:17 HKT)
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 */8 * * *"
 
 # Allow one concurrent deployment
 concurrency:

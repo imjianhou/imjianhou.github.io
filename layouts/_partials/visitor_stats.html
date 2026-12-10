@@ -78,7 +78,7 @@ html[data-theme=dark] .vstats-map .vland{fill:#2c2d31;stroke:#3c3d42}
     return true;
   }
 
-  // live API — used when the daily snapshot is missing, with a hard 5s timeout
+  // live API — used when the periodic snapshot is missing, with a hard 5s timeout
   function live(){
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 5000);
