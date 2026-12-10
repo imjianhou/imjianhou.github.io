@@ -43,7 +43,8 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p static
-          url="https://stats.sqiao.fyi/stats"
+          # cache-buster: /stats is cached for 5 min, a build must read fresh numbers
+          url="https://stats.sqiao.fyi/stats?t=$(date +%s)"
           if curl -fsS --max-time 30 "$url" -o /tmp/visits.json \
              && python3 -c "import json,sys; d=json.load(open('/tmp/visits.json')); assert isinstance(d.get('total'), int); print('stats ok:', d['total'], 'visits,', len(d.get('cities', [])), 'cities')"; then
             cp /tmp/visits.json static/visits.json
