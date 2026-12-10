@@ -8,6 +8,58 @@ const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 const BOT = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|pinterest|w3c_validator|whatsapp|telegrambot|semrush|ahrefs|yandex|baiduspider|petalbot|python-requests|aiohttp|curl\/|wget|headless|phantom|puppeteer|playwright|monitoring|uptime/i;
 
+// Data-center / hosting networks: scanners, headless crawlers and uptime
+// checkers live here; real readers almost never do. Trade-off: a reader on a
+// VPN/proxy whose exit node sits in one of these networks is dropped too
+// (including the site owner's G-Core proxy hop — remove 199524 if that matters).
+const DC_ASN = new Set([
+  16509, 14618, 8987,   // Amazon AWS
+  15169, 396982,        // Google / Google Cloud
+  8075,                 // Microsoft Azure
+  14061,                // DigitalOcean
+  16276,                // OVH
+  24940, 213230,        // Hetzner
+  63949,                // Linode / Akamai Connected Cloud
+  20473,                // Vultr (The Constant Company)
+  51167,                // Contabo
+  12876,                // Scaleway
+  31898,                // Oracle Cloud
+  37963, 45102, 24429,  // Alibaba Cloud
+  45090, 132203,        // Tencent Cloud
+  55990, 136907,        // Huawei Cloud
+  36351,                // IBM Cloud (SoftLayer)
+  33070,                // Rackspace
+  60781, 28753,         // Leaseweb
+  36352,                // ColoCrossing
+  25820,                // EGIHosting
+  40676,                // Psychz
+  8100,                 // QuadraNet
+  54290,                // Hostwinds
+  47583,                // Hostinger
+  22612,                // Namecheap
+  26496,                // GoDaddy
+  9009,                 // M247
+  212238,               // Datacamp
+  21859,                // Zenlayer
+  199524,               // G-Core Labs
+  44477,                // PQ Hosting
+  40509,                // Fly.io
+  15830,                // Equinix
+  8560,                 // IONOS
+]);
+
+// Fallback for hosting networks missing from the list above. Deliberately does
+// NOT match CDNS (Cloudflare, Akamai, Fastly): iCloud Private Relay and WARP
+// exit there, and those are real readers.
+const DC_ORG = /(amazon|aws|google (cloud|llc)|microsoft|azure|digital ?ocean|\bovh\b|hetzner|linode|vultr|constant company|contabo|scaleway|oracle|\balibaba\b|aliyun|tencent|huawei cloud|ibm cloud|softlayer|rackspace|leaseweb|colocrossing|egihosting|psychz|quadranet|hostwinds|hostinger|namecheap|godaddy|m247|datacamp|zenlayer|g-core|pq hosting|fly\.io|equinix|\bionos\b|hosting|data ?cent(er|re)|datacenter|colocation|\bvps\b|dedicated server)/i;
+
+export function isDatacenter(cf) {
+  if (!cf) return false;
+  const asn = Number(cf.asn);
+  if (Number.isFinite(asn) && DC_ASN.has(asn)) return true;
+  return DC_ORG.test(cf.asOrganization || "");
+}
+
 function cors(origin) {
   const ok = ALLOW.has(origin) || LOCAL.test(origin);
   return {
@@ -26,16 +78,33 @@ function json(obj, extra = {}, status = 200) {
   });
 }
 
-async function hit(request, env, h) {
+async function hit(request, env, h, url) {
   const ua = request.headers.get("User-Agent") || "";
   const purpose = (request.headers.get("Sec-Purpose") || request.headers.get("Purpose") || "");
-  if (BOT.test(ua) || /prefetch|prerender/i.test(purpose)) {
+  const cf = request.cf || {};
+  const verdict = {
+    asn: cf.asn ?? null,
+    org: cf.asOrganization ?? null,
+    city: cf.city || "",
+    country: cf.country || "",
+    ua_bot: BOT.test(ua),
+    prefetch: /prefetch|prerender/i.test(purpose),
+    datacenter: isDatacenter(cf),
+  };
+
+  // POST /hit?debug=1 -> report the verdict and write nothing. Lets you see
+  // which ASN a network is on without polluting the public counter.
+  if (url && url.searchParams.get("debug") === "1") {
+    const would = !verdict.ua_bot && !verdict.prefetch && !verdict.datacenter;
+    return json({ ...verdict, would_count: would }, h);
+  }
+
+  if (verdict.ua_bot || verdict.prefetch || verdict.datacenter) {
     return new Response(null, { status: 204, headers: h });
   }
 
-  const cf = request.cf || {};
-  const city = cf.city || "";
-  const country = cf.country || "";
+  const city = verdict.city;
+  const country = verdict.country;
   const lat = cf.latitude ? Number(cf.latitude) : null;
   const lon = cf.longitude ? Number(cf.longitude) : null;
   const day = new Date().toISOString().slice(0, 10);
@@ -94,7 +163,7 @@ export default {
     const h = cors(origin);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
-    if (url.pathname === "/hit" && request.method === "POST") return hit(request, env, h);
+    if (url.pathname === "/hit" && request.method === "POST") return hit(request, env, h, url);
     if (url.pathname === "/stats") return stats(env, h);
     if (url.pathname === "/") return json({ ok: true, endpoints: ["POST /hit", "GET /stats"] }, h);
     return new Response("not found", { status: 404, headers: h });

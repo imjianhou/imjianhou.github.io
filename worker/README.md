@@ -32,9 +32,28 @@ One row per (day, city, country) in `visits`, with an aggregate `count`.
 **No IP addresses, no cookies.** City / lat / lon come from Cloudflare's
 `request.cf`, so they are free of any client-side geolocation.
 
-Bot user-agents, `prefetch`/`prerender` requests are dropped; the client
-honours DNT/GPC and counts at most once per browser-tab session
-(`sessionStorage`, one beacon per session, on every page).
+Bot user-agents, `prefetch`/`prerender` requests, and requests from
+data-center / hosting ASNs are dropped; the client honours DNT/GPC and counts
+at most once per browser-tab session (`sessionStorage`, one beacon per session,
+on every page), and skips `navigator.webdriver` (headless browsers).
+
+The hosting blocklist is `DC_ASN` + `DC_ORG` in `src/index.js`: the big clouds
+(AWS, GCP, Azure, DigitalOcean, OVH, Hetzner, Linode, Vultr, Alibaba, Tencent,
+Huawei, Oracle…), common hosts (ColoCrossing, M247, Datacamp, Zenlayer, G-Core,
+…) and a generic organization-name fallback. CDNs (Cloudflare, Akamai, Fastly)
+are deliberately NOT blocked — iCloud Private Relay and WARP exit there, and
+those are real readers. Trade-off: readers on a VPN/proxy whose exit is a
+hosting ASN are not counted either.
+
+To see what the Worker thinks of your own connection without writing a row:
+
+```bash
+curl -s -X POST "https://stats.sqiao.fyi/hit?debug=1" \
+  -H "User-Agent: Mozilla/5.0" -H "content-type: text/plain" -d '{"p":"/"}'
+# {"asn":9269,"org":"Hong Kong Broadband Network Ltd","ua_bot":false,...,"would_count":true}
+```
+
+Unit tests: `cd worker && npm test` (Node 20+, no dependencies).
 
 ## Deploying
 

@@ -1,0 +1,8 @@
+{
+  "name": "sqiao-visits",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/filter.test.mjs"
+  }
+}

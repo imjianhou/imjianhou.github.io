@@ -7,7 +7,7 @@
   if (!api) return;
   try {
     var dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
-    if (dnt || sessionStorage.getItem('sqiao-v')) return;
+    if (dnt || navigator.webdriver === true || sessionStorage.getItem('sqiao-v')) return;
     sessionStorage.setItem('sqiao-v', '1');
     var body = JSON.stringify({p: location.pathname});
     if (navigator.sendBeacon) {
