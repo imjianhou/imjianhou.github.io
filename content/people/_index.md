@@ -24,8 +24,9 @@ groups:
         photo: "images/people/2025-chen-ruoqi-bio-photo.jpg"
       - name: "PENG, Liuqi"
         role: "PhD Candidate"
-        research: "Language assessment and feedback literacy"
+        research: "AI in language education, Teacher Development, AI literacy"
         email: "pengliuqi17@gmail.com"
+		photo: "images/people/2027-peng-liuqi.png"
 
   - title: "EdD Students"
     show_photo: true
