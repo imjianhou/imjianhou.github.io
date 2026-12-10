@@ -26,7 +26,8 @@ headroom = (hair-top y − crop-top y) / crop side
 
 ```bash
 # report (exit code 1 if any photo is below --min)
-uv run --with pillow --with numpy python scripts/circle_avatar.py --check "static/images/people/20*.jpg"
+uv run --with pillow --with numpy python scripts/circle_avatar.py --check \
+    "static/images/people/20*.jpg" "static/images/people/20*.png"
 
 # rewrite only the offenders: 512 px square, face-centred, 10 % headroom
 uv run --with pillow --with numpy python scripts/circle_avatar.py --fix \
@@ -51,10 +52,15 @@ Rules of thumb:
 
 - Flat graphics (fewer than 8192 distinct colours) are auto-skipped — the People
   template renders its own initials discs now, so no PNG placeholders exist.
-- Real photos must be named `YYYY-<name>.jpg` so the default glob picks them up
-  and the CI gate stays scoped to photos.
+- Real photos are named `YYYY-<name>.jpg` or `.png`; BOTH extensions are gated by
+  CI. Prefer `.jpg` — a 1085×1450 phone photo is 2.3 MB as PNG and ~60 KB at
+  512 px JPEG, and every visitor pays for it.
 - Keep the originals out of the repo (they are 8–10 MB): back them up with
   `--backup-dir` somewhere outside the working tree.
 - CI (`.github/workflows/gh-pages.yml`) runs `--check` before the Hugo build, so
   a clipped avatar fails the deploy instead of shipping. Fix with `--fix`, or
   lower `--min` deliberately if a photo genuinely cannot be re-framed.
+- When the author wants the ORIGINAL framing kept, add the file to
+  `scripts/avatar-exceptions.txt` (one basename + `# reason` per line) instead of
+  weakening `--min`: the photo is still measured and printed as `EXEMPT`, every
+  other photo keeps the hard gate, and deleting the line re-arms it.

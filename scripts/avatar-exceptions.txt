@@ -1,0 +1,4 @@
+# Photos accepted AS-IS despite tight headroom (one basename per line, `#` = reason).
+# The gate still measures and prints them as EXEMPT; delete a line to re-frame it.
+# Only add a photo here when the author explicitly chose the original crop.
+2027-peng-liuqi.png  # PI chose the original 1085x1450 framing (2026-12-10); 0.1% headroom, scalp touches the circle

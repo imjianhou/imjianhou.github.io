@@ -57,7 +57,8 @@ jobs:
       - name: Check circular-avatar headroom
         run: |
           python3 -m pip install --quiet pillow numpy
-          python3 scripts/circle_avatar.py --check 'static/images/people/20*.jpg'
+          python3 scripts/circle_avatar.py --check \
+            'static/images/people/20*.jpg' 'static/images/people/20*.png'
       - name: Build with Hugo
         run: |
           hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"

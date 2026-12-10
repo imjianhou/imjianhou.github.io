@@ -17,12 +17,17 @@ from that colour, and the hair top is the first sustained run of subject pixels
 inside the head band.
 
 Usage (from the site root):
-    python scripts/circle_avatar.py --check static/images/people/*.jpg
+    python scripts/circle_avatar.py --check "static/images/people/20*.[jp][pn]g"
     python scripts/circle_avatar.py --fix   static/images/people/*.jpg
     python scripts/circle_avatar.py --fix --all          # re-frame everyone
     python scripts/circle_avatar.py --preview out/ --fix ...   # circles for review
 
 Exit code 1 from --check means at least one avatar is below --min.
+
+Photos whose framing was accepted on purpose (the author asked to keep the
+original crop) go one-per-line in `scripts/avatar-exceptions.txt`; they are
+still measured and printed as EXEMPT instead of failing the gate. Delete the
+line to re-frame that photo.
 """
 from __future__ import annotations
 
@@ -180,6 +185,26 @@ def expand(patterns):
     return files
 
 
+EXCEPTIONS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "avatar-exceptions.txt")
+
+
+def load_exceptions(path):
+    """One `basename  # reason` per line. Exempt photos are reported, not gated."""
+    out = {}
+    if not path or not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.split("#", 1)
+            name = line[0].strip()
+            if not name:
+                continue
+            reason = line[1].strip() if len(line) > 1 else ""
+            out[os.path.basename(name)] = reason
+    return out
+
+
 # --------------------------------------------------------------------------- #
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
@@ -194,12 +219,15 @@ def main(argv=None):
     ap.add_argument("--backup-dir", default=None, help="copy originals here before overwriting")
     ap.add_argument("--preview", default=None, help="write circular before/after sheets here")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--exceptions", default=EXCEPTIONS_FILE,
+                    help="skip-list of accepted photos (default scripts/avatar-exceptions.txt)")
     args = ap.parse_args(argv)
 
     files = expand(args.files)
     if not files:
         print("no matching images", file=sys.stderr)
         return 2
+    exceptions = load_exceptions(args.exceptions)
 
     rows, viol, fixed = [], 0, 0
     for path in files:
@@ -215,11 +243,15 @@ def main(argv=None):
             continue
         st = status(ratio, args.minimum)
         note = ""
-        if st != "OK   ":
+        exempt = st != "OK   " and os.path.basename(path) in exceptions
+        if exempt:
+            st = "EXEMPT"
+            note = exceptions[os.path.basename(path)]
+        elif st != "OK   ":
             viol += 1
         rows.append((path, w, h, ratio, st, note))
 
-        needs = args.fix and (args.all or ratio < args.minimum)
+        needs = args.fix and (args.all or (ratio < args.minimum and not exempt))
         if not needs:
             continue
 
@@ -259,7 +291,9 @@ def main(argv=None):
         hr = "-" if ratio is None else f"{ratio*100:+.1f}%"
         print(f"{os.path.basename(path).ljust(width)}{size:>12}  {hr:>9}  {st}  {note}")
 
+    exempt_n = sum(1 for r in rows if r[4] == "EXEMPT")
     print(f"\n{len(rows)} photo(s), {viol} below {args.minimum*100:.0f}% headroom"
+          + (f", {exempt_n} exempted via {os.path.basename(args.exceptions)}" if exempt_n else "")
           + (f", {fixed} rewritten to {args.size}px square @ {args.target*100:.0f}% headroom"
              if args.fix else ""))
     if args.check or not args.fix:
