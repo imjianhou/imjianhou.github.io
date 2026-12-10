@@ -26,7 +26,7 @@ groups:
         role: "PhD Candidate"
         research: "AI in language education, Teacher Development, AI literacy"
         email: "pengliuqi17@gmail.com"
-		photo: "images/people/2027-peng-liuqi.png"
+        photo: "images/people/2027-peng-liuqi.png"
 
   - title: "EdD Students"
     show_photo: true
