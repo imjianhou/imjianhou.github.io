@@ -52,7 +52,7 @@ groups:
   - title: "Alumni"
     show_photo: false
     members:
-      - name: "LIU, Tin Lei Lily"
+      - name: "LIU, Lily"
         role: "former Research Assistant"
         now: "Now Senior Research Assistant, EdUHK"
       - name: "HAN, Yuxin Terri"
