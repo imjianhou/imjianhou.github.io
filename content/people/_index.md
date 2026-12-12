@@ -49,7 +49,7 @@ groups:
         role: "Research Assistant"
         research: "AI literacy, Tiered Assessment, EFL Learning"
         email: "wangxinyi20020311@163.com"
-		photo: "images/people/2027-wang-xinyi.JPG"
+        photo: "images/people/2027-wang-xinyi.jpg"
 
   - title: "Alumni"
     show_photo: false
