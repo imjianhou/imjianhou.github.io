@@ -47,8 +47,9 @@ groups:
     members:
       - name: "WANG, Xinyi"
         role: "Research Assistant"
-        research: "Data management and quantitative analysis"
+        research: "AI literacy, Tiered Assessment, EFL Learning"
         email: "wangxinyi20020311@163.com"
+		photo: "images/people/2027-wang-xinyi.JPG"
 
   - title: "Alumni"
     show_photo: false
