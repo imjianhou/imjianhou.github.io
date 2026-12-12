@@ -53,6 +53,18 @@ const DC_ASN = new Set([
 // exit there, and those are real readers.
 const DC_ORG = /(amazon|aws|google (cloud|llc)|microsoft|azure|digital ?ocean|\bovh\b|hetzner|linode|vultr|constant company|contabo|scaleway|oracle|\balibaba\b|aliyun|tencent|huawei cloud|ibm cloud|softlayer|rackspace|leaseweb|colocrossing|egihosting|psychz|quadranet|hostwinds|hostinger|namecheap|godaddy|m247|datacamp|zenlayer|g-core|pq hosting|fly\.io|equinix|\bionos\b|hosting|data ?cent(er|re)|datacenter|colocation|\bvps\b|dedicated server)/i;
 
+// Permanent city-level blocks, matched on "city|country" so a same-named city
+// elsewhere is unaffected. Use for geos that are hosting/VPN exits only, and for
+// the site owner's own network (own visits stay out of the public count).
+//   Floris|US      - AWS us-east-1 (Ashburn) hosting enclave
+//   Kwai Chung|HK  - the site owner's own network
+const CITY_BLOCK = new Set(["Floris|US", "Kwai Chung|HK"]);
+
+export function isCityBlocked(cf) {
+  if (!cf) return false;
+  return CITY_BLOCK.has(`${cf.city || ""}|${cf.country || ""}`);
+}
+
 export function isDatacenter(cf) {
   if (!cf) return false;
   const asn = Number(cf.asn);
@@ -90,16 +102,17 @@ async function hit(request, env, h, url) {
     ua_bot: BOT.test(ua),
     prefetch: /prefetch|prerender/i.test(purpose),
     datacenter: isDatacenter(cf),
+    city_blocked: isCityBlocked(cf),
   };
 
   // POST /hit?debug=1 -> report the verdict and write nothing. Lets you see
   // which ASN a network is on without polluting the public counter.
   if (url && url.searchParams.get("debug") === "1") {
-    const would = !verdict.ua_bot && !verdict.prefetch && !verdict.datacenter;
+    const would = !verdict.ua_bot && !verdict.prefetch && !verdict.datacenter && !verdict.city_blocked;
     return json({ ...verdict, would_count: would }, h);
   }
 
-  if (verdict.ua_bot || verdict.prefetch || verdict.datacenter) {
+  if (verdict.ua_bot || verdict.prefetch || verdict.datacenter || verdict.city_blocked) {
     return new Response(null, { status: 204, headers: h });
   }
 

@@ -45,12 +45,24 @@ are deliberately NOT blocked — iCloud Private Relay and WARP exit there, and
 those are real readers. Trade-off: readers on a VPN/proxy whose exit is a
 hosting ASN are not counted either.
 
+On top of that, `CITY_BLOCK` in `src/index.js` drops specific `city|country`
+pairs before they reach the counter, for geos that are hosting/VPN exits only
+and for the owner's own network:
+
+- `Floris|US` — AWS us-east-1 (Ashburn) hosting enclave
+- `Kwai Chung|HK` — the owner's own network
+
+Matched on city **and** country, so a same-named city elsewhere (San José, Costa
+Rica, for one) is unaffected. Trade-off: a real reader who geolocates to one of
+those cities is not counted, and the block applies to future hits only — rows
+already in `visits` have to be deleted separately.
+
 To see what the Worker thinks of your own connection without writing a row:
 
 ```bash
 curl -s -X POST "https://stats.sqiao.fyi/hit?debug=1" \
   -H "User-Agent: Mozilla/5.0" -H "content-type: text/plain" -d '{"p":"/"}'
-# {"asn":9269,"org":"Hong Kong Broadband Network Ltd","ua_bot":false,...,"would_count":true}
+# {"asn":9269,"org":"Hong Kong Broadband Network Ltd","ua_bot":false,...,"city_blocked":false,"would_count":true}
 ```
 
 Unit tests: `cd worker && npm test` (Node 20+, no dependencies).
