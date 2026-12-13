@@ -17,8 +17,8 @@ params:
   # Share icons at the bottom of every News / Projects / Teaching post. This
   # list IS the left-to-right order; an icon that is not listed is hidden, so
   # adding a name back restores it. Known names:
-  #   whatsapp  facebook  x  linkedin  reddit  telegram  ycombinator
-  ShareButtons: ["whatsapp", "facebook", "x"]
+  #   whatsapp  facebook  x  wechat  linkedin  reddit  telegram  ycombinator
+  ShareButtons: ["whatsapp", "facebook", "x", "wechat"]
   ShowReadingTime: true
   # disableSpecial1stPost: true
   displayFullLangName: true

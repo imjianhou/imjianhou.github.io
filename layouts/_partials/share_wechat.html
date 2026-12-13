@@ -1,0 +1,136 @@
+{{- /* "分享到朋友圈" dialog. WeChat gives a web page no URL scheme for the
+       Moments composer (that needs the JS-SDK of a verified official account),
+       so the honest behaviour is: show the page's QR code for scanning in
+       WeChat, with the ⋯ → 分享到朋友圈 instruction, plus a copy-link fallback.
+       Inside WeChat's own browser, point at the ⋯ menu directly. The QR encoder
+       is loaded from static/js/qrcode.min.js only on the first click. */ -}}
+<script>
+(function () {
+  var btn = document.querySelector('.share-wechat');
+  if (!btn || btn.getAttribute('data-bound')) return;
+  btn.setAttribute('data-bound', '1');
+
+  var url = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
+  var libSrc = {{ "js/qrcode.min.js" | relURL }};
+  var isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+  var overlay = null;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function close() {
+    if (!overlay) return;
+    overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+    var o = overlay;
+    overlay = null;
+    setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 180);
+  }
+
+  function copyLink(button) {
+    var label = button.textContent;
+    function done() {
+      button.textContent = '已复制';
+      setTimeout(function () { button.textContent = label; }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function fillQR() {
+    var box = document.getElementById('wxshare-qr');
+    if (!box || box.getAttribute('data-done')) return;
+    box.setAttribute('data-done', '1');
+    var qr;
+    try {
+      qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+    } catch (e) {
+      box.textContent = '二维码生成失败，请用下面的「复制链接」。';
+      return;
+    }
+    box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true, alt: '本页链接二维码' });
+  }
+
+  function loadQR() {
+    if (window.qrcode) return fillQR();
+    var s = document.createElement('script');
+    s.src = libSrc;
+    s.onload = fillQR;
+    s.onerror = function () {
+      var box = document.getElementById('wxshare-qr');
+      if (box) box.textContent = '二维码加载失败，请用下面的「复制链接」。';
+    };
+    document.head.appendChild(s);
+  }
+
+  function build() {
+    overlay = el('div', 'wxshare');
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', '分享到朋友圈');
+
+    var card = el('div', 'wxshare-card');
+    var closeBtn = el('button', 'wxshare-close', '\u00d7');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', '关闭');
+    card.appendChild(closeBtn);
+    card.appendChild(el('div', 'wxshare-title', '分享到朋友圈'));
+
+    if (isWeChat) {
+      card.appendChild(el('div', 'wxshare-menu', '\u22ef'));
+      var hintW = el('p', 'wxshare-hint');
+      hintW.innerHTML = '<span>点微信右上角的 \u22ef 菜单</span><span>选择「分享到朋友圈」</span>';
+      card.appendChild(hintW);
+    } else {
+      var qr = el('div', 'wxshare-qr');
+      qr.id = 'wxshare-qr';
+      card.appendChild(qr);
+      var hint = el('p', 'wxshare-hint');
+      hint.innerHTML = '<span>用微信「扫一扫」打开本页</span><span>再点右上角 \u22ef \u2192 分享到朋友圈</span>';
+      card.appendChild(hint);
+    }
+
+    var copy = el('button', 'wxshare-copy', '复制链接');
+    copy.type = 'button';
+    copy.addEventListener('click', function () { copyLink(copy); });
+    card.appendChild(copy);
+
+    overlay.appendChild(card);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    closeBtn.addEventListener('click', close);
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { overlay.classList.add('is-open'); });
+  }
+
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (overlay) return;
+    build();
+    if (!isWeChat) loadQR();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) close();
+  });
+})();
+</script>
