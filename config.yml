@@ -8,7 +8,7 @@ theme: [PaperMod-academic-patch, hugo-PaperMod]
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
   description: "Theme PaperMod - https://github.com/adityatelange/hugo-PaperMod"
-  author: Theme PaperMod
+  author: "Qiao, Shen"
   # author: ["Me", "You"] # multiple authors
 
   defaultTheme: auto
@@ -42,17 +42,20 @@ params:
     subtitle: "Assistant Professor"
     affiliation: "Department of English Language Education, The Education University of Hong Kong"
     email: "sqiao@eduhk.hk"
-    experience:
-      - period: "2023 - Present"
-        description: "Assistant Professor, Department of English Language Education, EdUHK."
-      - period: "2022 - 2023"
-        description: "Research Assistant Professor, Department of English Language Education, EdUHK."
-      - period: "2022"
-        description: "Ph.D. in Educational Technology, HKU."
-      - period: "2017 - 2018"
-        description: "Research Assistant, EdUHK."
-      - period: "2017"
-        description: "M.A. in Teaching English to Speakers of Other Languages, HKU."
+    # ── Experience section is HIDDEN (PI request, 2026-12-13).
+    #    Everything below is kept intact: to show it again, delete the "# "
+    #    that starts each of the seven lines (leave the indentation alone).
+    # experience:
+    #   - period: "2023 - Present"
+    #     description: "Assistant Professor, Department of English Language Education, EdUHK."
+    #   - period: "2022 - 2023"
+    #     description: "Research Assistant Professor, Department of English Language Education, EdUHK."
+    #   - period: "2022"
+    #     description: "Ph.D. in Educational Technology, HKU."
+    #   - period: "2017 - 2018"
+    #     description: "Research Assistant, EdUHK."
+    #   - period: "2017"
+    #     description: "M.A. in Teaching English to Speakers of Other Languages, HKU."
     #######################
 
   # Visitor counter (Cloudflare Worker + D1). Remove this line to hide the widget.
