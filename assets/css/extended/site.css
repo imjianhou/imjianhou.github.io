@@ -104,3 +104,14 @@
         justify-content: flex-start;
     }
 }
+
+/* Share strip at the bottom of a post: params.ShareButtons currently lists only
+   three icons, and a full-column box around three icons reads as an empty bar.
+   Let the strip hug its content and stay centred; it grows by itself if more
+   icons are switched back on. */
+.post-single .share-buttons {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: 0;      /* line up with the tags and body text, which are left-aligned */
+    padding-inline: 1.6rem;
+}

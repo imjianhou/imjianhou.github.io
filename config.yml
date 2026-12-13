@@ -14,6 +14,11 @@ params:
   defaultTheme: auto
   # disableThemeToggle: true
   ShowShareButtons: true
+  # Share icons at the bottom of every News / Projects / Teaching post. This
+  # list IS the left-to-right order; an icon that is not listed is hidden, so
+  # adding a name back restores it. Known names:
+  #   whatsapp  facebook  x  linkedin  reddit  telegram  ycombinator
+  ShareButtons: ["whatsapp", "facebook", "x"]
   ShowReadingTime: true
   # disableSpecial1stPost: true
   displayFullLangName: true
@@ -62,25 +67,26 @@ params:
   visitsAPI: "https://stats.sqiao.fyi"
 
   socialIcons:
-    # Order here is the order shown under the email on the home page.
+    # Order here is the order shown under the email on the home page
+    # (left to right). PI's order, 2026-12-13.
     - name: googlescholar
       title: Google Scholar
       url: "https://scholar.google.com/citations?user=8iZF82kAAAAJ&hl=en&oi=ao"
     - name: orcid
       title: ORCID
       url: "https://orcid.org/0000-0001-8268-4802"
-    - name: scopus
-      title: Scopus
-      url: "https://www.scopus.com/authid/detail.uri?authorId=57210460213"
-    - name: webofscience
-      title: Web of Science
-      url: "https://www.webofscience.com/wos/author/record/RND-8585-2026"
     - name: eduhk
       title: EdUHK
       url: "https://repository.eduhk.hk/en/persons/shen-maggie-qiao/"
     - name: researchgate
       title: ResearchGate
       url: "https://www.researchgate.net/profile/Shen-Qiao?ev=hdr_xprf"
+    - name: scopus
+      title: Scopus
+      url: "https://www.scopus.com/authid/detail.uri?authorId=57210460213"
+    - name: webofscience
+      title: Web of Science
+      url: "https://www.webofscience.com/wos/author/record/RND-8585-2026"
     # Facebook hidden for now — uncomment this block (and paste the profile URL) to bring the icon back
     # - name: facebook
     #   title: Facebook
