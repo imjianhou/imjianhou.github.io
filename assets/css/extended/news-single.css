@@ -1,0 +1,50 @@
+/* ==========================================================================
+   News single page — lead image
+   A news item that declares `image:` in its front matter shows it centred at
+   the top of the article, with the body text right below.  Size is capped in
+   BOTH directions so a landscape photo does not run the full column width and
+   a portrait one does not push the text off the screen.
+   ========================================================================== */
+
+.post-single .news-lead-figure {
+    /* .post-header already contributes a 20px bottom margin, so keep this
+       small: ~28px above the image, ~38px between the image and the text. */
+    margin: 0.5rem auto 2.4rem;
+    max-width: 600px;
+    text-align: center;
+}
+
+.post-single .news-lead-figure img {
+    display: block;
+    margin: 0 auto;
+    width: auto;          /* never upscale a small image */
+    height: auto;
+    max-width: 100%;      /* 600px, or the column on narrow screens */
+    max-height: 420px;    /* portrait photos stay a sane height */
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--code-bg);
+}
+
+.post-single .news-lead-figure figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--secondary);
+}
+
+/* A photo whose lower half is dark blends into the dark page background:
+   lift the edge with the theme's lighter grey so the frame still reads. */
+html[data-theme="dark"] .post-single .news-lead-figure img {
+    border-color: var(--tertiary);
+}
+
+@media (max-width: 640px) {
+    .post-single .news-lead-figure {
+        margin-bottom: 1.8rem;
+    }
+
+    .post-single .news-lead-figure img {
+        max-height: 320px;
+    }
+}
