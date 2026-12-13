@@ -11,8 +11,9 @@
   </header> {{/* end of page-header */}}
 
   {{- $pages := .Pages.ByDate.Reverse -}}
-  {{- /* anything not explicitly marked as a conference paper is treated as a journal paper */ -}}
-  {{- $journal := where $pages "Params.pub_type" "!=" "conference" -}}
+  {{- /* anything not explicitly marked as a conference paper or a book is treated as a journal paper */ -}}
+  {{- $books := where $pages "Params.pub_type" "book" -}}
+  {{- $journal := where (where $pages "Params.pub_type" "!=" "conference") "Params.pub_type" "!=" "book" -}}
   {{- $conference := where $pages "Params.pub_type" "conference" -}}
 
   <div class="publication-toggle" role="tablist">
@@ -20,6 +21,10 @@
       onclick="showJournal()">Journal Papers</button>
     <button id="toggle-conference" role="tab" aria-selected="false" aria-controls="list-conference"
       onclick="showConference()">Conference Papers</button>
+    {{- if $books }}
+    <button id="toggle-books" role="tab" aria-selected="false" aria-controls="list-books"
+      onclick="showBooks()">Books</button>
+    {{- end }}
   </div> {{/* end of publication-toggle */}}
 
   <div id="list-journal" class="publication-list-section" role="tabpanel">
@@ -43,26 +48,34 @@
     <p class="publication-empty">No conference papers listed yet.</p>
     {{- end }}
   </div> {{/* end of list-conference */}}
+
+  {{- if $books }}
+  <div id="list-books" class="publication-list-section" style="display: none;" role="tabpanel">
+    <div class="publication-list">
+      {{- range $books }}
+      {{- partial "publication_item.html" (dict "page" . "show_preview" false "show_description" false "show_links" false) -}}
+      {{- end }}
+    </div>
+  </div> {{/* end of list-books */}}
+  {{- end }}
 </div> {{/* publications-page */}}
 
 <script>
-  function showJournal() {
-    document.getElementById('list-journal').style.display = 'block';
-    document.getElementById('list-conference').style.display = 'none';
-    document.getElementById('toggle-journal').classList.add('active');
-    document.getElementById('toggle-conference').classList.remove('active');
-    document.getElementById('toggle-journal').setAttribute('aria-selected', 'true');
-    document.getElementById('toggle-conference').setAttribute('aria-selected', 'false');
+  function showTab(name) {
+    ['journal', 'conference', 'books'].forEach(function (key) {
+      var panel = document.getElementById('list-' + key);
+      var button = document.getElementById('toggle-' + key);
+      var on = key === name;
+      if (panel) panel.style.display = on ? 'block' : 'none';
+      if (button) {
+        button.classList.toggle('active', on);
+        button.setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+    });
   }
-
-  function showConference() {
-    document.getElementById('list-journal').style.display = 'none';
-    document.getElementById('list-conference').style.display = 'block';
-    document.getElementById('toggle-journal').classList.remove('active');
-    document.getElementById('toggle-conference').classList.add('active');
-    document.getElementById('toggle-journal').setAttribute('aria-selected', 'false');
-    document.getElementById('toggle-conference').setAttribute('aria-selected', 'true');
-  }
+  function showJournal() { showTab('journal'); }
+  function showConference() { showTab('conference'); }
+  function showBooks() { showTab('books'); }
 </script>
 
 {{- end -}}
