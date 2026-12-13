@@ -2,7 +2,7 @@
 title: "Publications"
 type: publications
 layout: publications
-description: "A complete list of publications. Switch between *Journal Papers* and *Conference Papers* with the buttons below."
+description: "A complete list of publications. Switch between *Journal Papers*, *Conference Papers* and *Books* with the buttons below."
 ---
 
 Every publication lives in `content/pubs/` as a single markdown file. Set `selected: true` in its
