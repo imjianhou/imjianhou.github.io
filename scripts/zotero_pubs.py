@@ -97,6 +97,24 @@ def author_str(c):
     return HIS_NAME.get(s, s)
 
 
+def corresponding_from_extra(extra, authors, key):
+    """Read "Corresponding author: Qiao, S." (semicolon-separated for several).
+    A bare "Corresponding author: yes" / "✉" means the PI herself."""
+    if not extra:
+        return []
+    m = re.search(r"^\s*Corresponding author\s*[:：]\s*(.+)$", extra, re.I | re.M)
+    if not m:
+        return []
+    val = m.group(1).strip()
+    if val.lower() in ("yes", "y", "true", "x", "✉") or val == "✉":
+        return [HIS_NAME.get("Qiao, S.", "Qiao, S.")]
+    out = [p.strip() for p in re.split(r"[;；]", val) if p.strip()]
+    bad = [p for p in out if p not in authors]
+    if bad:
+        raise SystemExit(f"item {key}: Extra names {bad} are not in the author list {authors}")
+    return out
+
+
 def slug(s):
     s = unicodedata.normalize("NFKD", s)
     s = "".join(ch for ch in s if not unicodedata.combining(ch))
@@ -140,6 +158,7 @@ def build_rows(items):
             venue=venue, abbr=abbr,
             url=d.get("url") or (f"https://doi.org/{d['DOI']}" if d.get("DOI") else ""),
             tags=[t["tag"] for t in d.get("tags", [])], type=d["itemType"],
+            corresponding=corresponding_from_extra(d.get("extra"), [author_str(c) for c in d.get("creators", []) if c.get("creatorType") == "author"], d["key"]),
         ))
     return rows
 
@@ -162,7 +181,10 @@ def write(rows):
         keep, body = read_existing(path) if path.exists() else ({}, "")
         lines = ["---", f"title: {q(r['title'])}", f"date: {r['date']}",
                  f"authors: [" + ", ".join(q(a) for a in r["authors"]) + "]"]
-        if keep.get("corresponding_authors"):
+        corr = r["corresponding"]
+        if corr:
+            lines.append("corresponding_authors: [" + ", ".join(q(a) for a in corr) + "]")
+        elif keep.get("corresponding_authors"):
             lines.append(f"corresponding_authors: {keep['corresponding_authors']}")
         lines.append(f"venue: {q(r['venue'])}")
         if r["abbr"]:
@@ -212,6 +234,8 @@ def verify(rows):
             checks["topics"] = (fm.get("topics"), exp["tags"])
         if exp["type"] == "book":
             checks["pub_type"] = (fm.get("pub_type"), "book")
+        if exp["corresponding"]:
+            checks["corresponding_authors"] = (fm.get("corresponding_authors"), exp["corresponding"])
         for k, (got, want) in checks.items():
             if got != want:
                 problems.append(f"{p.name}: {k} = {got!r} != Zotero {want!r}")

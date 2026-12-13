@@ -26,6 +26,11 @@
       onclick="showBooks()">Books</button>
     {{- end }}
   </div> {{/* end of publication-toggle */}}
+  {{- $any_corr := false }}
+  {{- range $pages }}{{ if .Params.corresponding_authors }}{{ $any_corr = true }}{{ end }}{{ end }}
+  {{- if $any_corr }}
+  <p class="publication-legend"><sup>✉</sup> Corresponding author</p>
+  {{- end }}
 
   <div id="list-journal" class="publication-list-section" role="tabpanel">
     <div class="publication-list">

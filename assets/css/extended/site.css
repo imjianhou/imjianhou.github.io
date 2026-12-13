@@ -115,3 +115,14 @@
     margin-inline: 0;      /* line up with the tags and body text, which are left-aligned */
     padding-inline: 1.6rem;
 }
+
+/* Publications page: explains the ✉ next to a corresponding author */
+.publications-page .publication-legend {
+    margin: -4px 0 14px;
+    font-size: 0.8rem;
+    color: var(--secondary);
+}
+
+.publications-page .publication-legend sup {
+    font-size: 0.9em;
+}

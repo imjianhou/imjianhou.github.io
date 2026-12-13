@@ -93,6 +93,11 @@ any difference, so "it looks right" never replaces "it is identical".
 - Hand-authored keys on an existing file survive a `sync`: `topics` when the
   item has no Zotero tags, `corresponding_authors`, `selected`, `preview` and the
   body paragraph. Everything Zotero knows is overwritten with Zotero's value.
+- `extra` is the only place Zotero can hold a corresponding-author mark (it has
+  no such field or creator type). Put `Corresponding author: Qiao, S.` in it —
+  several names separated by `;`, or just `✉` for the PI — and the script writes
+  `corresponding_authors` from it. A hand-written `corresponding_authors` is kept
+  untouched when no Extra line exists.
 - The one deliberate deviation is the PI's name: three records store "Maggie
   Shen", which would render `Qiao, M.S.`; she publishes as `Qiao, S.` (and that
   string is `profileMode.nameInPub`), so `HIS_NAME` rewrites it.
