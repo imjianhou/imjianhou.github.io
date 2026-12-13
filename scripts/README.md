@@ -64,3 +64,38 @@ Rules of thumb:
   `scripts/avatar-exceptions.txt` (one basename + `# reason` per line) instead of
   weakening `--min`: the photo is still measured and printed as `EXEMPT`, every
   other photo keeps the hard gate, and deleting the line re-arms it.
+
+## zotero_pubs.py — publications from Zotero
+
+`content/pubs/` is generated from the Zotero collection **qs-papers** (key
+`XBUKSEQX`, read through Zotero's local API on `localhost:23119`; nothing is
+ever written back). One markdown file per item, named `[year]-[journal abbr].md`
+like the pre-existing `2026-eait.md` / `2026-ile.md`.
+
+```bash
+# verify every pubs file against Zotero, field by field (no writes)
+uv run --with pyyaml python scripts/zotero_pubs.py check
+
+# after the PI adds/edits a record in Zotero: rewrite from Zotero, then verify
+uv run --with pyyaml python scripts/zotero_pubs.py sync
+```
+
+`check` compares title / date / year / authors (order and initials) / venue /
+abbr / full_text / topics / pub_type against the Zotero record and exits 1 on
+any difference, so "it looks right" never replaces "it is identical".
+
+- Journals are mapped to a short badge in `ABBR` (Zotero's own
+  `journalAbbreviation` is the full title for most of them); a new venue aborts
+  the run with its name, so the table is always the place to add one.
+- `STEM` holds the few file stems that read badly as a plain slug
+  (`E&IT`→`eait`, `R&W`→`rw`, `CAE:AI`→`caeai`, `ASIS&T`→`asist`,
+  `IEEE ToE`→`ieeetoe`).
+- Hand-authored keys on an existing file survive a `sync`: `topics` when the
+  item has no Zotero tags, `corresponding_authors`, `selected`, `preview` and the
+  body paragraph. Everything Zotero knows is overwritten with Zotero's value.
+- The one deliberate deviation is the PI's name: three records store "Maggie
+  Shen", which would render `Qiao, M.S.`; she publishes as `Qiao, S.` (and that
+  string is `profileMode.nameInPub`), so `HIS_NAME` rewrites it.
+- A book has no journal: it becomes `[year]-book.md` with `pub_type: "book"` and
+  the Publications page's **Books** tab (which only appears when such a file
+  exists).
