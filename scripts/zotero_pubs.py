@@ -211,10 +211,15 @@ def write(rows):
 def verify(rows):
     files = sorted(p for p in PUBS.glob("*.md") if p.name != "_index.md")
     expected = {r["fname"]: r for r in rows}
-    problems, compared = [], 0
+    problems, compared, conf_skipped = [], 0, 0
     for p in files:
         txt = p.read_text(encoding="utf-8")
         fm = yaml.safe_load(re.match(r"^---\r?\n(.*?)\r?\n---", txt, re.S).group(1))
+        if fm.get("pub_type") == "conference":
+            # conference papers are not in Zotero: their source is the CV,
+            # checked by scripts/conference_pubs.py
+            conf_skipped += 1
+            continue
         exp = expected.get(p.name)
         if not exp:
             problems.append(f"{p.name}: no matching Zotero item")
@@ -243,7 +248,8 @@ def verify(rows):
     missing = set(expected) - {p.name for p in files}
     for m_ in sorted(missing):
         problems.append(f"missing file for Zotero item {expected[m_]['key']} -> {m_}")
-    print(f"files checked: {len(files)}  Zotero items: {len(rows)}  fields compared: {compared}")
+    print(f"files checked: {len(files) - conf_skipped}  Zotero items: {len(rows)}  fields compared: {compared}"
+          + (f"  (conference files skipped, checked by conference_pubs.py: {conf_skipped})" if conf_skipped else ""))
     if problems:
         print("\nMISMATCHES:")
         for pr in problems:
