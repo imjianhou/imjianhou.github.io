@@ -116,7 +116,8 @@
       <sup>✉</sup> Corresponding author
     </div>
     <div class="home-list">
-      {{- range $selectedPubs }}
+      {{- /* at most 5 selected publications on the home page */}}
+      {{- range first 5 $selectedPubs }}
       {{- partial "publication_item.html" (dict "page" . "show_preview" true "show_description" true "show_links" true) -}}
       {{- end }}
     </div>
